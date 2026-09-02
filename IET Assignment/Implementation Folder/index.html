@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Navigation & Undo/Redo Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><span class="brand-mark">⇄</span><span>DS <b>LAB</b></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#browser">Browser Simulator</a><a href="#editor">Undo / Redo</a><a href="#visualization">Visualization</a><a href="#analysis">One Stack Analysis</a>
+      </nav>
+      <button class="reset-link" id="resetAll">Reset simulation</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Data Structures Project</span>
+        <h1>Browser Navigation <span>&amp; Undo/Redo</span></h1>
+        <p>Interactive visualization of how LIFO stacks and linked lists power familiar browser and editor actions.</p>
+        <div class="hero-actions"><a class="button primary" href="#browser">Start simulation <span>↓</span></a><a class="button ghost" href="#analysis">Learn the logic</a></div>
+        <div class="stat-row"><div><b>2</b><span>stacks per system</span></div><div><b>O(1)</b><span>push &amp; pop</span></div><div><b>LIFO</b><span>core principle</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="floating-card c1">BACK<br><b>GitHub</b></div><div class="floating-card c2">CURRENT<br><b>Wikipedia</b></div><div class="floating-card c3">FORWARD<br><b>YouTube</b></div><div class="orbit"></div></div>
+    </section>
+
+    <section class="section tint" id="browser"><div class="wrap">
+      <div class="section-heading"><span class="kicker">01 / Browser history</span><h2>Navigate a browser, see the stacks move.</h2><p>Every visit, Back, and Forward action updates the real data structure below.</p></div>
+      <div class="browser-shell">
+        <div class="browser-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><div class="toolbar-actions"><button id="backBtn" title="Go back">← <span>Back</span></button><button id="forwardBtn" title="Go forward">→ <span>Forward</span></button><button id="refreshBtn" title="Refresh">↻</button></div></div>
+        <form class="address-row" id="visitForm"><span>⌕</span><input id="pageInput" autocomplete="off" aria-label="Page or URL" placeholder="Try Google, GitHub, or https://example.com" /><button class="button primary" type="submit">Visit</button></form>
+        <div class="quick-pages"><span>Quick visits:</span><button data-page="Google">Google</button><button data-page="YouTube">YouTube</button><button data-page="GitHub">GitHub</button><button data-page="Wikipedia">Wikipedia</button><button data-page="ChatGPT">ChatGPT</button></div>
+        <div class="page-preview" id="pagePreview"><div class="empty-preview"><span>◌</span><b>No page open yet</b><small>Visit a page to start building history.</small></div></div>
+      </div>
+      <div class="demo-controls"><button class="button dark" id="runDemo">▶ Run example</button><button class="button ghost" id="pauseDemo" disabled>Pause</button><button class="button ghost" id="resetDemo">Reset demo</button><p id="demoText">Example: Google → YouTube → GitHub → Back → Back → Forward → Wikipedia</p></div>
+      <div class="callout"><div class="callout-icon">↗</div><div><b>New page after Back?</b><p>Visiting a new page creates a new path, so the old <strong>Forward Stack is cleared</strong>. Try it: visit A, B, C; go Back; then visit D.</p></div></div>
+    </div></section>
+
+    <section class="section" id="visualization"><div class="wrap">
+      <div class="section-heading inline-heading"><div><span class="kicker">Live data structures</span><h2>Stack visualization</h2></div><div class="operation-card" id="lastOperation"><span>LAST OPERATION</span><b>Waiting for an action</b><small>Use the simulator above to begin.</small></div></div>
+      <div class="stack-grid browser-stacks">
+        <article class="stack-card back"><div class="stack-head"><div><span class="stack-icon">←</span><h3>Back Stack <em data-tip="Stores previously visited pages.">?</em></h3></div><small>LIFO</small></div><div class="stack-items" id="backStack"></div><div class="stack-footer">POP from top <span>↑</span></div></article>
+        <article class="current-card"><span class="current-label">CURRENT PAGE</span><div id="currentPage" class="current-content"><span>—</span><b>Empty</b><small>Nothing is open</small></div><div class="current-note">Active browser tab</div></article>
+        <article class="stack-card forward"><div class="stack-head"><div><span class="stack-icon">→</span><h3>Forward Stack <em data-tip="Stores pages that can be reached using Forward.">?</em></h3></div><small>LIFO</small></div><div class="stack-items" id="forwardStack"></div><div class="stack-footer">POP from top <span>↑</span></div></article>
+      </div>
+      <div class="history-layout"><article class="log-card"><div class="panel-title"><h3>Operation History</h3><span>Newest first</span></div><ul id="operationLog" class="operation-log"><li class="muted">Your actions will appear here.</li></ul></article><article class="flow-card"><h3>System flow</h3><div class="flow"><div class="flow-user">USER ACTION</div><div class="flow-lines"><div><b>VISIT</b><span>push current → Back</span><span>clear Forward</span></div><div><b>BACK</b><span>pop Back → current</span><span>push current → Forward</span></div><div><b>FORWARD</b><span>pop Forward → current</span><span>push current → Back</span></div></div><div class="flow-current">CURRENT PAGE</div></div></article></div>
+    </div></section>
+
+    <section class="section tint" id="editor"><div class="wrap">
+      <div class="section-heading"><span class="kicker">02 / Text editor</span><h2>Undo and redo use the same pattern.</h2><p>Edit the text below. Each committed edit saves the previous state on the Undo Stack.</p></div>
+      <div class="editor-layout"><article class="editor-card"><div class="editor-toolbar"><span><i></i><i></i><i></i> notes.txt</span><div><button id="undoBtn">↶ Undo</button><button id="redoBtn">↷ Redo</button><button id="clearTextBtn">Clear</button></div></div><textarea id="textEditor" placeholder="Type a sentence, then press Save edit…"></textarea><div class="editor-footer"><button class="button primary" id="saveEdit">Save edit</button><span id="editorStatus">Ready to record a state</span></div></article><div class="editor-stacks"><article class="stack-card undo"><div class="stack-head"><div><span class="stack-icon">↶</span><h3>Undo Stack <em data-tip="Stores previous text states.">?</em></h3></div><small>LIFO</small></div><div class="stack-items text-stacks" id="undoStack"></div></article><article class="stack-card redo"><div class="stack-head"><div><span class="stack-icon">↷</span><h3>Redo Stack <em data-tip="Stores states removed by Undo.">?</em></h3></div><small>LIFO</small></div><div class="stack-items text-stacks" id="redoStack"></div></article></div></div>
+      <div class="callout purple"><div class="callout-icon">↶</div><div><b>New edit after Undo?</b><p>The previous redo path is discarded—the exact same rule used when a browser visits a new page after going Back.</p></div></div>
+    </div></section>
+
+    <section class="section" id="analysis"><div class="wrap">
+      <div class="analysis-hero"><span class="kicker">03 / Design decision</span><h2>Is one stack enough?</h2><div class="no-answer">✕ <b>No.</b></div><p>A single stack can efficiently remember one direction. Complete navigation must remember both where you came from and where you can return to.</p></div>
+      <div class="comparison"><div class="table-wrap"><h3>Why two stacks?</h3><table><thead><tr><th>Requirement</th><th>Data structure</th></tr></thead><tbody><tr><td>Browser Back</td><td>Stack</td></tr><tr><td>Browser Forward</td><td>Stack</td></tr><tr><td>Undo / Redo</td><td>Two stacks</td></tr><tr><td>New page after Back</td><td>Clear Forward Stack</td></tr><tr><td>Complete navigation</td><td><b>Back + Forward stacks</b></td></tr></tbody></table></div><div class="two-stack-diagram"><div>BACK STACK</div><span>↘</span><b>CURRENT</b><span>↗</span><div>FORWARD STACK</div><p>Transfer pages between stacks to move in either direction.</p></div></div>
+      <div class="linked"><div><span class="kicker">Alternative model</span><h2>Could a linked list be used?</h2><p>Yes. A doubly linked list connects each page to both its previous and next page. Back follows <code>prev</code>; Forward follows <code>next</code>. A new visit after Back unlinks the old future nodes.</p></div><div class="linked-diagram"><span>NULL</span><i>←</i><div>A</div><i>⇄</i><div>B</div><i>⇄</i><div class="active-node">C <small>CURRENT</small></div><i>⇄</i><div>D</div><i>→</i><span>NULL</span><label>prev ← &nbsp; node &nbsp; → next</label></div></div>
+      <div class="table-wrap full"><h3>Stack vs. doubly linked list</h3><table><thead><tr><th>Feature</th><th>Stack</th><th>Doubly Linked List</th></tr></thead><tbody><tr><td>Back navigation</td><td>Excellent</td><td>Excellent</td></tr><tr><td>Forward navigation</td><td>Requires second stack</td><td>Natural</td></tr><tr><td>Undo / Redo</td><td>Excellent</td><td>Possible</td></tr><tr><td>LIFO behavior</td><td>Yes</td><td>No</td></tr><tr><td>Implementation simplicity</td><td>High</td><td>Medium</td></tr></tbody></table><p class="table-conclusion">For this problem, two stacks provide the clearest implementation. A doubly linked list is an excellent alternative model for browser history.</p></div>
+    </div></section>
+
+    <section class="section tint"><div class="wrap"><div class="section-heading"><span class="kicker">Performance</span><h2>Constant-time operations</h2><p>Stacks make their core operations fast because all work happens at the top.</p></div><div class="complexity"><div><b>Visit new page</b><span>O(1)</span></div><div><b>Back</b><span>O(1)</span></div><div><b>Forward</b><span>O(1)</span></div><div><b>Undo</b><span>O(1)</span></div><div><b>Redo</b><span>O(1)</span></div><div><b>Push / Pop</b><span>O(1)</span></div></div></div></section>
+    <section class="section challenge"><div class="wrap"><span class="kicker">Try it yourself</span><h2>Can you predict the result?</h2><p>Visit A, B, C. Go Back once, then visit D. What should the stacks contain?</p><button class="button primary" id="showAnswer">Show answer</button><div id="challengeAnswer" class="answer-box" hidden><div><small>BACK STACK</small><b>[ A, B ]</b></div><div><small>CURRENT</small><b>D</b></div><div><small>FORWARD STACK</small><b>[ ]</b></div></div></div></section>
+    <section class="section takeaways"><div class="wrap"><div class="section-heading"><span class="kicker">Key takeaways</span><h2>What this lab demonstrates</h2></div><div class="takeaway-grid"><article><b>01</b><h3>Stack follows LIFO</h3><p>Last-In-First-Out makes stacks ideal for Back and Undo.</p></article><article><b>02</b><h3>Browsers need two stacks</h3><p>Back and Forward require independent histories.</p></article><article><b>03</b><h3>Undo/Redo needs two stacks</h3><p>States move between the two stacks.</p></article><article><b>04</b><h3>New paths clear history</h3><p>A new visit removes the old forward path.</p></article><article><b>05</b><h3>One stack is not enough</h3><p>It cannot preserve both directions independently.</p></article></div></div></section>
+  </main>
+  <footer><div class="wrap"><b>Browser Navigation &amp; Undo/Redo Simulator</b><span>Demonstrating Stack and Linked List applications in Data Structures.</span><small>LIFO &nbsp;•&nbsp; Navigation &nbsp;•&nbsp; Undo &nbsp;•&nbsp; Redo &nbsp;•&nbsp; Linked Lists</small></div></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
